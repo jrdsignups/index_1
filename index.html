@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JB • Fantasy Writing</title>
+  <meta name="description" content="Excerpts, updates, and notes from JB's fantasy worlds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10;--panel:#111319;--text:#e8e8ea;--muted:#b8b9c0;--accent:#b38aff;--accent-2:#86e3ff;--ring:rgba(179,138,255,.35);
+      --radius:18px;--shadow:0 10px 30px rgba(0,0,0,.35)
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:radial-gradient(1200px 800px at 20% -10%,rgba(179,138,255,.08),transparent),
+                  radial-gradient(1000px 700px at 120% 10%,rgba(134,227,255,.08),transparent),var(--bg);
+         color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:880px;margin:0 auto;padding:28px}
+    header{display:flex;gap:18px;align-items:center;margin:10px 0 24px}
+    .sig{font-family:"Crimson Pro",serif;font-weight:700;font-size:1.6rem;letter-spacing:.4px}
+    nav{margin-left:auto;display:flex;gap:16px}
+    nav a{color:var(--muted)}
+
+    .hero{background:linear-gradient(180deg,rgba(17,19,25,.7),rgba(17,19,25,.7)),
+          url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 1600 400"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="%2386e3ff" stop-opacity="0.25"/><stop offset="100%" stop-color="%23b38aff" stop-opacity="0.25"/></linearGradient></defs><path d="M0 330 Q 240 280 480 330 T 960 330 T 1440 330 T 1920 330 V400 H0 Z" fill="url(%23g)"/><circle cx="200" cy="120" r="2" fill="%23fff" /><circle cx="600" cy="80" r="1.5" fill="%23fff" /><circle cx="1000" cy="140" r="1.8" fill="%23fff" /><circle cx="1400" cy="60" r="2" fill="%23fff" /></svg>') center/cover no-repeat;
+          border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);box-shadow:var(--shadow);
+          padding:38px 28px;margin-bottom:26px}
+    .hero h1{font-family:"Crimson Pro",serif;font-size:2rem;margin:.2rem 0 8px}
+    .hero p{color:var(--muted);max-width:60ch;margin:0}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:18px}
+    @media(min-width:800px){.grid{grid-template-columns:2fr 1fr}}
+
+    .card{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+    .card h2{font-family:"Crimson Pro",serif;margin:0 0 6px;font-weight:700;font-size:1.35rem}
+    .muted{color:var(--muted)}
+    .tag{display:inline-block;border:1px solid rgba(255,255,255,.12);padding:.15rem .5rem;border-radius:999px;color:var(--muted);font-size:.8rem;margin-right:.35rem}
+    .post{padding:16px;border-radius:14px;border:1px dashed rgba(255,255,255,.09);transition:background .2s,border-color .2s}
+    .post:hover{background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.18)}
+
+    .footer{color:var(--muted);font-size:.95rem;margin:26px 0 40px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-block;background:linear-gradient(180deg,var(--accent),#8e67ff);padding:.55rem .9rem;border-radius:12px;color:#111;box-shadow:0 6px 20px var(--ring);font-weight:600}
+
+    /* Reader styles */
+    .reader h1,.reader h2,.reader h3{font-family:"Crimson Pro",serif}
+    .reader h1{font-size:1.8rem;margin:.2rem 0 .6rem}
+    .reader p{margin:.8rem 0}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);margin:14px 0}
+
+    /* Modal */
+    dialog{width:min(780px,96vw);border:none;border-radius:18px;background:var(--panel);color:var(--text);box-shadow:var(--shadow)}
+    dialog::backdrop{background:rgba(0,0,0,.65)}
+    .close{float:right;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:10px;color:var(--muted);padding:.2rem .55rem}
+    .sr-only{position:absolute;left:-9999px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="sig">JB • Fantasy</div>
+      <nav>
+        <a href="#excerpts">Excerpts</a>
+        <a href="#notes">Notes</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Welcome to my little grove on the web.</h1>
+      <p>Here I post excerpts, work‑in‑progress updates, and world‑building notes from my fantasy projects.<br/>Thanks for reading!</p>
+    </section>
+
+    <main class="grid">
+      <section class="card reader" id="excerpts">
+        <h2>Latest Excerpts</h2>
+        <div id="posts"></div>
+      </section>
+
+      <aside class="card">
+        <h2>Quick Links</h2>
+        <p>
+          <a class="btn" href="#" onclick="subscribe()">Subscribe</a>
+        </p>
+        <p class="muted">No email service yet—this just prompts readers to bookmark for now. You can wire this up to Buttondown, Mailchimp, or Substack later.</p>
+        <div class="divider"></div>
+        <div id="notes">
+          <h3>Project Notes</h3>
+          <p class="muted">Drop small updates here—think 1‑2 lines.</p>
+          <ul id="notesList" class="muted"></ul>
+        </div>
+      </aside>
+    </main>
+
+    <section id="about" class="card reader" style="margin-top:18px">
+      <h2>About</h2>
+      <p>I'm JB. I write fantasy stories packed with ritual, quiet menace, and a lot of trees. This is a simple, fast, no‑ads site. Enjoy your stay.</p>
+    </section>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> JB</span>
+      <span class="muted">Built with one HTML file—no frameworks.</span>
+    </footer>
+  </div>
+
+  <!-- Reader Modal -->
+  <dialog id="reader">
+    <form method="dialog">
+      <button class="close" aria-label="Close excerpt">Close</button>
+    </form>
+    <article id="readerContent" class="reader"></article>
+  </dialog>
+
+  <script>
+    // ==== HOW TO ADD CONTENT ====
+    // 1) Duplicate one of the excerpt objects below and modify title, date, tags, and body.
+    //    Use plain HTML in the body (p, h2, em, strong, hr). Keep it short for easy reading.
+    // 2) Newest items at the top. The list auto-renders.
+    // 3) To add a short note (sidebar), push to notes[] below.
+
+    const posts = [
+      {
+        title: "The Tying (opening)",
+        date: "2025-10-25",
+        tags: ["Emme", "Fae", "Ritual"],
+        body: `
+          <p>The drums began as a heartbeat under the roots. One, two. One, two.</p>
+          <p>Reeds braided into <em>silvergrass</em> ribbons shivered in the lantern wind as the clans gathered. Reia found her brother's hand and squeezed once—tight, quick—like a knot pulled snug.</p>
+          <p>On the platform, the matrons raised their arms. The dancing would bind them, said the old stories. But bindings have two faces.</p>
+        `
+      },
+      {
+        title: "Forest Errand",
+        date: "2025-10-19",
+        tags: ["Short", "WIP"],
+        body: `
+          <p>The trail kept trying to lose her.</p>
+          <p>Every switchback turned into two, then four, until the paths braided and unbraided like riverweed between stones. Somewhere above the canopy, a woodpecker argued with the afternoon.</p>
+        `
+      }
+    ];
+
+    const notes = [
+      "Drafting Chapter 2 of <em>The Tying</em>.",
+      "World map sketch in progress—naming rivers.",
+    ];
+
+    // ---- Render helpers ----
+    const postsEl = document.getElementById('posts');
+    const reader = document.getElementById('reader');
+    const readerContent = document.getElementById('readerContent');
+
+    function renderPosts(){
+      postsEl.innerHTML = posts.map((p,i)=>`
+        <article class="post">
+          <header>
+            <h3 style="margin:.2rem 0 .2rem">${p.title}</h3>
+            <div class="muted" style="font-size:.9rem">${new Date(p.date).toLocaleDateString()}</div>
+            <div style="margin:.35rem 0 .2rem">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+          </header>
+          <p class="muted" style="margin:.4rem 0 0">${preview(p.body)}</p>
+          <p style="margin:.6rem 0 0"><a href="#" data-index="${i}" onclick="openPost(event)">Read excerpt →</a></p>
+        </article>
+      `).join('');
+    }
+
+    function preview(html){
+      const tmp=document.createElement('div'); tmp.innerHTML=html; 
+      const firstP = tmp.querySelector('p');
+      return firstP ? firstP.textContent : '';
+    }
+
+    function openPost(e){
+      e.preventDefault();
+      const idx = +e.target.getAttribute('data-index');
+      const p = posts[idx];
+      readerContent.innerHTML = `
+        <h1>${p.title}</h1>
+        <div class="muted" style="margin:-6px 0 8px">${new Date(p.date).toLocaleDateString()} · ${p.tags.join(' · ')}</div>
+        <div class="divider"></div>
+        ${p.body}
+      `;
+      reader.showModal();
+    }
+
+    function renderNotes(){
+      const ul = document.getElementById('notesList');
+      ul.innerHTML = notes.map(n=>`<li>${n}</li>`).join('');
+    }
+
+    function subscribe(){
+      alert('Bookmark this page for now! To collect emails later, connect a service like Buttondown or Substack.');
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderPosts();
+    renderNotes();
+  </script>
+</body>
+</html>
